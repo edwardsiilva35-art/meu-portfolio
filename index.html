@@ -3,22 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Serviços profissionais de informática: Formatação de Windows 10/11, configuração de redes, limpeza preventiva e montagem de hardware com Eduardo Silva.">
-<meta name="keywords" content="técnico de informática, formatação de pc, redes, hardware, windows, Eduardo Silva, manutenção de computadores">
-<title>Eduardo Silva | Técnico de Informática - Soluções em Tecnologia</title>
-
+    <title>Eduardo Silva | Técnico de Informática</title>
     <style>
+        /* Estilos Gerais para Computador e Celular */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-           background-image: url("fundo.jpg");
+            background-image: url("fundo.jpg");
             background-color: #1a1a1a;
             color: white;
             margin: 0;
-            padding: 20px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            text-align: center;
+            overflow-x: hidden; /* Impede a barra de rolagem chata embaixo */
         }
 
         .perfil-foto {
@@ -30,131 +28,98 @@
             margin-bottom: 15px;
         }
 
-        h1 {
-    color: white;
-    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.9); /* Sombra forte e nítida */
-    font-weight: bold;
-}
+        .caixa-titulo {
+            text-align: center;
+            width: 100%;
+        }
 
-p {
-    color: #00FFFF; /* O ciano que você usou ficou bom, só precisa de sombra */
-    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.8);
-    font-weight: bold;
-}
-.caixa-titulo {
-    background: rgba(0, 0, 0, 0.5); /* Ficou um pouco mais escuro para destacar o branco */
-    backdrop-filter: blur(8px);    /* Aumentei o desfoque do fundo */
-    padding: 70px;                 /* Aumenta o respiro interno da caixa */
-    border-radius: 20px;           /* Arredonda mais as bordas */
-    margin-bottom: 20px;
-    width: fit-content;            /* Garante que a caixa envolva o texto */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Uma borda fininha para dar brilho */
-}
+        h1 { font-size: 32px; margin: 10px 0; }
+        p { font-size: 18px; color: #00ced1; }
 
-.caixa-titulo h1 {
-    font-size: 50px;               /* Letras do título bem grandes */
-    margin: 0;                     /* Tira espaços desnecessários */
-}
+        /* AQUI ESTAVA O ERRO: Ajustei para 90% para caber em qualquer tela */
+        .servicos-box {
+            background-color: #242424;
+            border: 2px solid #00ced1;
+            border-radius: 20px;
+            padding: 20px;
+            width: 90%; 
+            max-width: 500px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+            margin: 20px 0;
+        }
 
-.caixa-titulo p {
-    font-size: 30px;               /* Letras do seu nome maiores */
-    margin-top: 10px;
-}
+        h2 { color: #00ced1; text-align: center; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px 0; border-bottom: 1px solid #333; font-size: 16px; }
 
-
-
-        /* Container dos botões sociais */
         .redes-sociais {
-            margin: 10px 30;
             display: flex;
-            gap: 55px;
+            gap: 10px;
             justify-content: center;
+            flex-wrap: wrap; /* Faz os botões pularem linha se não couberem */
+            width: 100%;
         }
 
         .btn-social {
             text-decoration: none;
             color: white;
-            padding: 30px 40px;
-            border-radius: 205px;
+            padding: 10px 20px;
+            border-radius: 50px;
             font-weight: bold;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
+            min-width: 120px;
+            text-align: center;
         }
 
         .btn-insta { background-color: #E1306C; }
         .btn-face { background-color: #1877F2; }
 
-        .btn-social:hover { transform: scale(1.1); opacity: 0.9; }
-
-        .servicos-box {
-            background-color: #242424;
-            border: 5px solid #00ced1;
-            border-radius: 55px;
-            padding: 20px;
-            width: 500%;
-            max-width: 900px;
-            box-shadow: 0px 5px 15px rgba(0,0,0,0.5);
+        .botao-whatsapp {
+            display: block;
+            background-color: #08e46b;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-align: center;
+            width: 80%;
+            max-width: 300px;
             margin-top: 20px;
         }
 
-       h2 { 
-    color: #00ced1; 
-    font-size: 35px; 
-    border-bottom: 1px solid #333; 
-    padding-bottom: 10px; 
-    text-align: center; 
-}
-        ul { list-style: none; padding: 50; text-align: left; }
-       li { 
-    font-size: 22px; 
-    padding: 12px 0; 
-    border-bottom: 1px solid #333; 
-}
-        li:last-child { border-bottom: none; }
-
-        .botao-whatsapp {
-            background-color: #08e46b;
-            color: rgb(29, 26, 26);
-            padding: 15px 30px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 50px;
-            margin-top: 30px;
-            display: inline-block;
-            box-shadow: 0px 4px 10px rgba(231, 8, 131, 0.829);
-            transition: 0.3s;
+        /* --- AJUSTE ESPECIAL PARA CELULARES PEQUENOS --- */
+        @media screen and (max-width: 480px) {
+            h1 { font-size: 24px; }
+            .perfil-foto { width: 120px; height: 120px; }
+            .btn-social { width: 80%; }
         }
-
-        .botao-whatsapp:hover { transform: scale(1.05); background-color: #128C7E; }
     </style>
 </head>
 <body>
 
-    <img src="Foto.png" alt="Eduardo Técnico" class="perfil-foto">
-    
+    <img src="Foto.png" alt="Eduardo Silva" class="perfil-foto">
+
     <div class="caixa-titulo">
-    <h1>Técnico de Informática</h1>
-    <p>Eduardo Silva - Soluções em Tecnologia!</p>
-</div>
+        <h1>Eduardo Silva</h1>
+        <p>Soluções em Tecnologia!</p>
+    </div>
 
     <div class="redes-sociais">
-        <a href="https://www.instagram.com/eduardo.silva1012?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="_blank" class="btn-social btn-insta">Instagram</a>
-        
-        <a href="https://www.facebook.com/eduardo.siilva28" target="_blank" class="btn-social btn-face">Facebook</a>
+        <a href="https://instagram.com/seu-perfil" class="btn-social btn-insta">Instagram</a>
+        <a href="https://facebook.com/seu-perfil" class="btn-social btn-face">Facebook</a>
     </div>
 
     <div class="servicos-box">
         <h2>Meus Serviços</h2>
         <ul>
-            <li>💻 Formatação e Instalação de Windows 10/11</li>
-            <li>🌐 Configuração de Redes e Roteadores</li>
-            <li>🧹 Limpeza Preventiva e Troca de Pasta Térmica</li>
-            <li>🛠️ Montagem de Computadores (Hardware)</li>
+            <li>🛠️ Formatação de Windows 10/11</li>
+            <li>🌐 Configuração de Redes</li>
+            <li>🧹 Limpeza e Pasta Térmica</li>
+            <li>💻 Montagem de Hardware</li>
         </ul>
     </div>
 
-    <a href="https://wa.me/5517996152622" target="_blank" class="botao-whatsapp">Chamar no WhatsApp</a>
+    <a href="https://wa.me/5517996152622" class="botao-whatsapp" target="_blank">Chamar no WhatsApp</a>
 
 </body>
 </html>
